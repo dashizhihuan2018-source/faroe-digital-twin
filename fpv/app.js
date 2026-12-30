@@ -72,6 +72,10 @@ function directory(name){
  if(name==='shots')summary+='　/　已接入 '+items.filter(o=>o.c==='shots'&&o.views.length).length+' 个同帧环境视图';
  if(name==='all')summary+='　/　'+items.filter(o=>o.c==='all'&&!o.tag.includes('小样')).length+' 幅全幅预览，'+items.filter(o=>o.c==='all'&&o.tag.includes('小样')).length+' 幅模型小样　·　'+FPV.date;
  txt('#summary',summary);
+ if(name==='route'||name==='shots'){
+  const atlas=el('a','沿航线选镜 ↗',$('#summary'),'link');
+  atlas.href='route.html';atlas.style.cssText='display:inline-block;margin:3px 0 3px 1em';
+ }
  const cards=$('#cards');cards.replaceChildren();
  for(const o of results){
   const a=link('',cards,o.id);a.className='card';a.dataset.key=o.id;
@@ -163,7 +167,13 @@ function show(o){
   el('strong',o.c==='shots'?'同帧预览 / 独立版本':'相关镜头',rel);
   for(const id of o.links)link(label(find(id)),rel,id)
  }
- if(o.near){el('strong','同航段参考 · 时刻不同',rel);link(label(find(o.near)),rel,o.near)}
+ if(o.near){el('strong',o.id==='FX01-07'?'同帧站点全景':'同航段参考 · 时刻不同',rel);link(label(find(o.near)),rel,o.near)}
+ if(o.c==='route'||o.c==='shots'){
+  const k=o.c==='route'?o.id:(o.near||'P');
+  const atlas=el('a',k==='P'?'查看全部序章镜头 ↗':'在航线图中定位 ↗',rel);
+  atlas.href='route.html#'+k;
+ }
+ if(o.id==='FX01-09')el('p','画面沿用群岛底模中的卡鲁尔灯塔，精修塔体另行审看。',info);
  if(o.c==='shots')link('返回正式镜表',rel,'shots');
  if(o.c==='all'||o.c==='models'){el('strong','机位参考',rel);const a=el('a','原片出处 ↗',rel);a.href='https://www.bilibili.com/video/BV1Qr3y6GE2P/';a.target='_blank';a.rel='noopener noreferrer'}
  choose(0);
