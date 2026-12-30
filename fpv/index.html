@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c3026">
+<meta name="description" content="沿法罗群岛 36 站航线转动全景，查看太空序章、模型构图与 54 镜交付状态。按镜号、地点或出场时码直达。">
+<meta name="copyright" content="Copyright © 2026 Nankong. 保留所有权利">
+<title>飞越法罗群岛 · FPV 镜头审看</title>
+<link rel="icon" href="../mark.svg">
+<link rel="canonical" href="https://dashizhihuan2018-source.github.io/faroe-digital-twin/fpv/">
+<meta property="og:title" content="飞越法罗群岛 · FPV 镜头审看">
+<meta property="og:image" content="https://dashizhihuan2018-source.github.io/faroe-digital-twin/fpv/img/K01.webp">
+<meta property="og:description" content="从太空穿过双环，沿北大西洋的 18 座岛屿飞向南岬。浏览全景、静帧与逐镜进度。">
+<link rel="stylesheet" href="site.css">
+<script defer src="catalog.js"></script>
+<script defer src="view.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../"><img alt="" src="../mark.svg">法罗群岛数字孪生</a><nav><a href="#shots">正式镜表</a><a href="#all">全片机位</a><a href="#search" aria-label="搜索镜头"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><span>查找镜号</span></a></nav></header>
+<main>
+<section id="top">
+<img id="hero" fetchpriority="high" src="img/K01.webp" alt="沿着卡鲁尔灯塔所在的山脊朝主峰飞行">
+<div class="intro">
+<div class="kicker">FAROE ISLANDS <i></i> FPV</div>
+<h1>飞越法罗群岛</h1>
+<p>沿 36 站航线，环视北大西洋的 18 座岛屿。</p>
+<div class="actions"><a class="gold" href="#R3-01"><svg viewBox="0 0 24 24"><path d="M3 14c-4-7 22-7 18 0-1 2-6 3-10 3m3-3-3 3 3 3M7 6l5-3 5 3"/></svg>开始环视</a><a href="#shots">查看 54 镜进度　↗</a></div>
+</div>
+<div class="caption"><a id="heroLink" href="#K01">K01　卡鲁尔灯塔 · 模型实渲</a><button id="backCover" aria-label="上幅封面">←</button><button id="nextCover" aria-label="下幅封面">→</button></div>
+<nav id="chapters" aria-label="镜头章节"></nav>
+</section>
+<section id="library">
+<div class="tools"><label><span class="sr">章节</span><select id="part"></select></label><input id="query" type="search" placeholder="搜索镜号、地名、时码" aria-label="搜索全部镜头" autocomplete="off" maxlength="60"><button id="clear">重置</button></div>
+<div class="head"><div><div class="kicker" id="eyeline"></div><h2 id="sectionName"></h2></div><p id="description"></p></div>
+<div id="filters"></div>
+<p id="summary" aria-live="polite"></p>
+<div id="cards"></div>
+<noscript>请启用 JavaScript 浏览镜头目录与全景。</noscript>
+</section>
+</main>
+<footer><div><a href="../">← 数字孪生首页</a><a href="../#premiere">群岛宣传片</a><a href="../#review">互动审片室</a><a href="#top">回到顶部 ↑</a></div>
+<details><summary>审看范围、来源与使用说明</summary>
+<p>本页展示三维模型渲染的静帧与全景。各章节有机位复用，数量不可直接相加。序章与群岛主线分别计时，每秒 60 帧。静态批次的确认不代表单镜定版。仅供个人非商用浏览与学习，地形、天气及机位含推定成分，不能用于测绘或导航。</p>
+<p>机位研究参考 Ellis Van Jason 与 Scenic Relaxation 的<a target="_blank" rel="noopener noreferrer" href="https://www.bilibili.com/video/BV1Qr3y6GE2P/">原片出处 ↗</a>。第三方实拍权利归原权利人。地形、海床与素材署名详见<a href="../#copyright">主站资料来源</a>。</p>
+<p lang="en">Data from the Faroese Environment Agency, Umhvørvisstovan, 2026-12-27. <a href="https://www.foroyakort.fo/um-foeroyakort/terms-and-conditions-in-english">Terms</a> · <a href="https://doi.org/10.7910/DVN/3VDC4W">ArcticDEM v4.1</a>, Porter et al. (2023), PGC, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+<p>地球与星空为多时相数据的艺术化渲染。来源包括 NASA Earth Observatory（Blue Marble、Black Marble，Reto Stöckli、Robert Simmon、Jesse Allen、Joshua Stevens、Miguel Román），NASA EOSDIS GIBS（Terra MODIS、Aqua AMSR-E），NASA GSFC / SVS（Ernie Wright，Deep Star Maps 2020，Gaia / ESA），以及 BODC / <a href="https://www.gebco.net/data_and_products/gridded_bathymetry_data/documents/gebco_08.pdf#page=10">GEBCO_08 Grid</a>。数据提供方未为本项目背书。</p></details>
+<small>Copyright © 2026 Nankong. 保留所有权利</small></footer>
+<dialog aria-labelledby="heading">
+<div class="bar"><b id="code"></b><h2 id="heading"></h2><button id="share">复制链接</button><button id="exit" aria-label="关闭">×</button></div>
+<div id="room">
+<div id="film">
+<div id="stage" tabindex="0" aria-label="浏览图片，拖动或使用方向键移动，加减键缩放">
+<div id="surface"></div><div id="loading" role="status"></div>
+</div>
+<div id="controls">
+<button id="prev" aria-label="上一镜">←</button><button id="next" aria-label="下一镜">→</button>
+<button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">复位</button><button id="flat">展开图</button><button id="wide">大图</button><a id="file" target="_blank" rel="noopener" href="img/K01.webp">全图 ↗</a>
+</div></div>
+<aside><div id="info"></div><div id="versions"></div><div id="angles"></div><div id="related"></div></aside>
+</div>
+<div id="toast" role="status"></div>
+</dialog>
+</body></html>
