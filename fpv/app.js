@@ -1,12 +1,12 @@
 'use strict';
 const $=s=>document.querySelector(s), items=FPV.items, find=id=>items.find(o=>o.id.toLowerCase()===id.toLowerCase());
 const sections={
- route:['航线全景','ISLAND ROUTE','海上到南岬','沿 R3 航线从西北外海出发。拖动画面转身，或切换到各站的推荐视向。全景为模型预览。'],
+ route:['航线全景','ISLAND ROUTE','从外海到南岬','沿 R3 航线从西北外海出发。拖动画面转身，或切换到各站的推荐视向。全景为模型预览。'],
  close:['重点复查','FIELD NOTES','靠近地标','14 个重点帧可环视，12 幅定向近景保留各自的取景。北村四个时点共 6 幅，另可在 L05 复查三处屋下坡面。'],
  intro:['太空序章','PROLOGUE','穿过双环','M08 的十幅静态构图。沿着母舰尾焰向前，从后环穿到前环，再转向地球。序章独立计时。'],
  fleet:['穿环试装','ORBIT & SEA','三舰与海面','望潮、HL-27、RV-09 各有新旧外观。U01 统一修订候选与 N03 试装可在同一时点切换。海面另有 7 个时点，4 处可切空镜。'],
  models:['八组机位','CAMERA STUDIES','沿山脊飞行','交审02 的八组模型可切换灰模。沿溪入缝另有过渡推定，窄桥附清晰版。另列卡鲁尔灯塔六个试飞机位。'],
- all:['全片机位','FLIGHT INDEX','全片机位索引','36 组运镜，120 段，298 个代表机位。985 次出场按原片时码定位，重复镜头共用模型视图。只展示模型侧，工作缩览保留低分辨率。'],
+ all:['全片机位','FLIGHT INDEX','全片机位索引','36 组运镜，120 段，298 个代表机位。985 次出场按原片时码定位，重复镜头共用模型视图。只展示模型侧，原幅和模型小样分别标明。'],
  shots:['正式镜表','SHOT REGISTER','54 镜交付进度','序章 10 镜，主线 44 镜。53 镜待交，FX01-34 退修。同帧环境图仅供构图审看。点开镜号可查看关联的试装版本。'],
  public:['原站八镜','SCREENING ROOM','回到审片室','进入原站八处镜头的实拍与重建对照。原站独立打开，当前审看位置会保留。']
 };
@@ -21,7 +21,7 @@ entries.forEach(([id,s],i)=>{
 part.add(new Option('全站搜索','search'));
 const covers=[['K01','卡鲁尔灯塔'],['L09','西岸海蚀拱'],['G08-main','窄桥越隙'],['M08-P0000','望潮与地球']];
 let cover=0, section='', results=[], filter='', selected='', active=null,version=0,angle=0,unfold=false, loaded=null, painter=null,canvas=null, tick=0, epoch=0,scale=1,dx=0,dy=0,rot,marked=false;
-const src=(file,small=false)=>'img/'+file+(small?'.sm':'')+'.webp';
+const src=(file,small=false)=>'img/'+file+(small?'.sm':'')+'.webp'+(/^F\d{2}-\d{2}$/.test(file)?'?v=2':'');
 function cycle(n){
  cover=(cover+n+covers.length)%covers.length;
  const [k,t]=covers[cover];$('#hero').src=src(k);$('#hero').alt=t;$('#heroLink').href='#'+k;txt('#heroLink',k+'　'+t+' · 模型实渲');
@@ -41,7 +41,7 @@ function directory(name){
  const [,en,title,info]=sections[name]||['','SEARCH','查找镜头','按镜号、地名或时码查找。试试 FX01-34、P0168、Kallur 或 06:27。'];
  txt('#sectionName',title);txt('#description',info);txt('#eyeline',(idx<0?'':pad(idx+1)+'　/　')+en);
  const f=$('#filters');f.replaceChildren();
- const tags={close:['重点全景','定向近景','北村农场'],fleet:['U01 统一外观','N03 试装','海面试装'],models:['交审02','灯塔试飞'],shots:['序章','主线','待交','退修'],all:['全幅预览','工作缩览','R05','C04','N01','窄桥机位']};
+ const tags={close:['重点全景','定向近景','北村农场'],fleet:['U01 统一外观','N03 试装','海面试装'],models:['交审02','灯塔试飞'],shots:['序章','主线','待交','退修'],all:['全幅预览','小样','R05','C04','N01','窄桥机位']};
  if(tags[name]){
   for(const t of ['全部',...tags[name]])btn(t,f,()=>{filter=t==='全部'?'':t;directory(name);library()},filter===t||(!filter&&t==='全部'));
  }
@@ -58,7 +58,9 @@ function directory(name){
   if(o.c!==name)return false;
   if(selected&&!(o.id.startsWith(selected+'-')||o.visits?.some(v=>v[0]===selected)))return false;
   if(!filter||o.tag===filter)return true;
-  if(filter==='全幅预览')return o.tag!=='工作缩览';
+  if(filter==='全幅预览')return !o.tag.includes('小样');
+  if(filter==='小样')return o.tag.includes('小样');
+  if(filter==='R05')return o.tag.startsWith('R05');
   if(filter==='窄桥机位')return o.note.includes('窄桥人物');
   if(filter==='序章'||filter==='主线')return o.sub.startsWith(filter);
   return false
@@ -68,25 +70,25 @@ function directory(name){
  let summary=results.length+' 条';
  if(seg)summary=seg.join('　')+'　·　'+summary;
  if(name==='shots')summary+='　/　已接入 '+items.filter(o=>o.c==='shots'&&o.views.length).length+' 个同帧环境视图';
- if(name==='all')summary+='　/　'+items.filter(o=>o.c==='all'&&o.tag!=='工作缩览').length+' 幅全幅预览，'+items.filter(o=>o.tag==='工作缩览').length+' 幅工作缩览　·　'+FPV.date;
+ if(name==='all')summary+='　/　'+items.filter(o=>o.c==='all'&&!o.tag.includes('小样')).length+' 幅全幅预览，'+items.filter(o=>o.c==='all'&&o.tag.includes('小样')).length+' 幅模型小样　·　'+FPV.date;
  txt('#summary',summary);
  const cards=$('#cards');cards.replaceChildren();
  for(const o of results){
   const a=link('',cards,o.id);a.className='card';a.dataset.key=o.id;
   if(o.c==='public'){a.href=o.url;a.target='_blank';a.rel='noopener noreferrer'}
   if(o.views.length){
-   const draft=o.tag==='工作缩览',wrap=el('div',null,a,'shot'+(draft?' draft':''));
+   const wrap=el('div',null,a,'shot');
    const v=o.c!=='shots'&&o.views[1]&&o.views[0][2]?o.views[1]:o.views[0];
-   const im=el('img','',wrap);im.loading='lazy';im.decoding='async';im.alt=o.name;im.src=src(v[1],!draft);
+   const im=el('img','',wrap);im.loading='lazy';im.decoding='async';im.alt=o.name;im.src=src(v[1],true);
    im.onerror=()=>{im.hidden=true;wrap.lastChild.textContent='缩览未载入 · 打开重试'};
-   el('span',o.c==='shots'?(o.tag==='退修'?'R03 退修 · 360°':o.id[0]==='P'?'环境空镜':'环境预览 · 360°'):o.views[0][2]?'360°':draft?'缩览':'全图 ↗',wrap);
+   el('span',o.c==='shots'?(o.tag==='退修'?'R03 退修 · 360°':o.id[0]==='P'?'环境空镜':o.views[0][1].startsWith('T-')?'地形预览 · 360°':'环境预览 · 360°'):o.views[0][2]?'360°':'全图 ↗',wrap);
   }else a.classList.add('list');
   if(o.tag==='退修')a.classList.add('return');
   const ref=el('div',null,a,'ref');el('b',o.id,ref);el('span',o.tag,ref);
   el('h3',o.name,a);
   const visit=o.visits?.find(v=>v[0]===selected);
   el('p',visit?visit.join(' · '):o.sub,a);
-  if(o.c==='shots'&&!o.views.length)el('p',o.links.length?'另有同帧试装':'环境图待补',a);
+  if(o.c==='shots'&&o.links.length)el('p','另有 '+o.links.length+' 组同帧对照',a);
   if(o.c==='public')el('p','打开原站 ↗',a);
  }
  if(!results.length)btn('没有匹配镜头，清除筛选',cards,()=>jump(name==='search'?'route':name),'').classList.add('empty');
@@ -178,7 +180,7 @@ function choose(n){
  if(o.id==='L05')btn('坡面标记',list,e=>{marked=!marked;e.target.setAttribute('aria-pressed',marked);redraw()},false);
  if(v[2])v[2].forEach(([t],i)=>btn(t,angles,()=>{angle=i;unfold=false;txt('#flat','展开图');reset()},i===0));
  const im=new Image();im.alt=o.name;im.draggable=false;
- $('#file').href=im.src=src(v[1]);im.classList.toggle('mini',o.tag==='工作缩览');
+ $('#file').href=im.src=src(v[1]);im.classList.toggle('mini',false);
  im.decode().then(()=>{
   if(job!==epoch)return;loaded=im;loading.hidden=true;reset();
   el('small',im.naturalWidth+' × '+im.naturalHeight+(v[2]?'　·　拖动环视，双指或滚轮缩放':'　·　双击放大，拖动查看'),$('#info')).className='size';
